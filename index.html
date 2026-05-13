@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HSS | Frontend Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                fontFamily: {
+                    serif: ['Playfair Display', 'serif'],
+                    sans: ['Inter', 'sans-serif'],
+                },
+                extend: {
+                    colors: {
+                        cream: {
+                            50: '#FAF8F4',
+                            100: '#f5f0eb',
+                            900: '#1a1614',
+                        },
+                        terra: '#C96442',
+                        terra2: '#B85B38',
+                        beige: '#E8DFD5',
+                    },
+                    animation: {
+                        fadeInUp: 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-cream-50 dark:bg-cream-900 text-[#1a1a1a] dark:text-[#f0ece4] transition-colors duration-300 font-sans">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-cream-50 dark:bg-cream-900 border-b border-gray-300 dark:border-gray-700">
+        <div class="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
+            <a href="#home" class="text-2xl font-serif font-bold text-terra">
+                HSS
+            </a>
+            <div class="hidden md:flex items-center space-x-12">
+                <a href="#about" class="text-[#1a1a1a] dark:text-[#f0ece4] hover:text-terra dark:hover:text-terra transition text-sm">소개</a>
+                <a href="#skills" class="text-[#1a1a1a] dark:text-[#f0ece4] hover:text-terra dark:hover:text-terra transition text-sm">기술</a>
+                <a href="#portfolio" class="text-[#1a1a1a] dark:text-[#f0ece4] hover:text-terra dark:hover:text-terra transition text-sm">포트폴리오</a>
+                <a href="#contact" class="text-[#1a1a1a] dark:text-[#f0ece4] hover:text-terra dark:hover:text-terra transition text-sm">연락처</a>
+            </div>
+            <button id="theme-toggle" class="p-2 hover:bg-gray-200 dark:hover:bg-gray-700 rounded transition">
+                <svg id="sun-icon" class="w-5 h-5 text-yellow-600 hidden" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v2a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l-2.12-2.12a1 1 0 00-1.414 1.414l2.12 2.12a1 1 0 001.414-1.414zM2.05 6.464L4.17 8.584a1 1 0 001.414-1.414L3.464 5.05a1 1 0 00-1.414 1.414zM17.95 6.464l-2.12 2.12a1 1 0 101.414 1.414l2.12-2.12a1 1 0 00-1.414-1.414zM4.929 16.071L6.05 14.95a1 1 0 10-1.414-1.414L3.515 14.657a1 1 0 101.414 1.414zM10 15a1 1 0 011 1v2a1 1 0 11-2 0v-2a1 1 0 011-1zm-4-4a1 1 0 11-2 0 1 1 0 012 0zm12 0a1 1 0 11-2 0 1 1 0 012 0z" clip-rule="evenodd"/>
+                </svg>
+                <svg id="moon-icon" class="w-5 h-5 text-gray-700 dark:text-gray-300" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center bg-cream-50 dark:bg-cream-900 pt-20">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <!-- Left side: Text -->
+            <div class="animate-fadeInUp">
+                <p class="text-terra text-sm font-medium mb-4 uppercase tracking-wide">Frontend Developer</p>
+                <h1 class="font-serif text-7xl md:text-8xl font-bold text-[#1a1a1a] dark:text-[#f0ece4] mb-6 leading-tight">
+                    HSS
+                </h1>
+                <p class="text-lg text-gray-700 dark:text-gray-300 mb-8 leading-relaxed">
+                    경력 18년차, 웹 기술에 열정을 가진 개발자입니다. 사용자 경험을 최우선으로 생각하며, 깔끔하고 효율적인 코드를 작성합니다.
+                </p>
+                <div class="flex gap-4 animate-fadeInUp" style="animation-delay: 0.1s">
+                    <a href="#portfolio" class="px-7 py-3 bg-[#1a1a1a] dark:bg-white text-white dark:text-[#1a1a1a] rounded-sm font-medium text-sm hover:bg-gray-800 dark:hover:bg-gray-100 transition">
+                        포트폴리오 보기
+                    </a>
+                    <a href="#contact" class="px-7 py-3 border border-[#1a1a1a] dark:border-[#f0ece4] text-[#1a1a1a] dark:text-[#f0ece4] rounded-sm font-medium text-sm hover:bg-beige dark:hover:bg-gray-800 transition">
+                        연락하기
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right side: Illustration -->
+            <div class="hidden md:flex items-center justify-center animate-fadeInUp" style="animation-delay: 0.1s">
+                <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" class="w-full max-w-md">
+                    <!-- Large circle -->
+                    <circle cx="300" cy="150" r="120" fill="#C96442" opacity="0.9"/>
+
+                    <!-- Triangle -->
+                    <polygon points="200,50 250,150 150,150" fill="#B85B38"/>
+
+                    <!-- Small circle -->
+                    <circle cx="100" cy="250" r="50" fill="#E8DFD5" opacity="0.8"/>
+
+                    <!-- Rectangle -->
+                    <rect x="200" y="280" width="100" height="60" fill="#C96442" opacity="0.7" transform="rotate(-15 250 310)"/>
+
+                    <!-- Accent dots -->
+                    <circle cx="350" cy="300" r="15" fill="#B85B38" opacity="0.6"/>
+                    <circle cx="80" cy="100" r="25" fill="#E8DFD5" opacity="0.5"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white dark:bg-gray-900">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-5xl md:text-6xl font-serif font-bold mb-12 text-[#1a1a1a] dark:text-[#f0ece4] opacity-0 scroll-animate">소개</h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="opacity-0 scroll-animate">
+                    <p class="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
+                        18년의 개발 경력을 통해 다양한 웹 프로젝트를 주도해왔습니다. 사용자 경험을 최우선으로 생각하며, 깔끔하고 효율적인 코드를 작성하는 것을 지향합니다.
+                    </p>
+                    <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
+                        Vue.js와 Spring Framework를 주로 사용하며, 최신 웹 기술 트렌드를 지속적으로 학습합니다. 팀 협업을 중요시하고, 명확한 커뮤니케이션을 통해 프로젝트를 성공적으로 완수합니다.
+                    </p>
+                </div>
+                <div class="grid grid-cols-3 gap-6">
+                    <div class="text-center p-6 border border-gray-300 dark:border-gray-700 rounded-sm opacity-0 scroll-animate">
+                        <p class="text-4xl font-bold text-terra">18</p>
+                        <p class="text-gray-700 dark:text-gray-300 mt-3 text-sm">년 경력</p>
+                    </div>
+                    <div class="text-center p-6 border border-gray-300 dark:border-gray-700 rounded-sm opacity-0 scroll-animate" style="animation-delay: 0.1s">
+                        <p class="text-4xl font-bold text-terra">50+</p>
+                        <p class="text-gray-700 dark:text-gray-300 mt-3 text-sm">프로젝트</p>
+                    </div>
+                    <div class="text-center p-6 border border-gray-300 dark:border-gray-700 rounded-sm opacity-0 scroll-animate" style="animation-delay: 0.2s">
+                        <p class="text-4xl font-bold text-terra">5</p>
+                        <p class="text-gray-700 dark:text-gray-300 mt-3 text-sm">주요 기술</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-cream-50 dark:bg-cream-900">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-5xl md:text-6xl font-serif font-bold mb-12 text-[#1a1a1a] dark:text-[#f0ece4] opacity-0 scroll-animate">기술 스택</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                <div class="p-6 border border-gray-300 dark:border-gray-700 rounded-sm text-center opacity-0 scroll-animate hover:border-terra dark:hover:border-terra transition">
+                    <p class="text-3xl mb-3">🔴</p>
+                    <h3 class="font-semibold text-[#1a1a1a] dark:text-[#f0ece4]">HTML</h3>
+                    <p class="text-xs text-gray-600 dark:text-gray-400 mt-2">마크업</p>
+                </div>
+                <div class="p-6 border border-gray-300 dark:border-gray-700 rounded-sm text-center opacity-0 scroll-animate hover:border-terra dark:hover:border-terra transition" style="animation-delay: 0.1s">
+                    <p class="text-3xl mb-3">☕</p>
+                    <h3 class="font-semibold text-[#1a1a1a] dark:text-[#f0ece4]">JAVA</h3>
+                    <p class="text-xs text-gray-600 dark:text-gray-400 mt-2">백엔드</p>
+                </div>
+                <div class="p-6 border border-gray-300 dark:border-gray-700 rounded-sm text-center opacity-0 scroll-animate hover:border-terra dark:hover:border-terra transition" style="animation-delay: 0.2s">
+                    <p class="text-3xl mb-3">🌐</p>
+                    <h3 class="font-semibold text-[#1a1a1a] dark:text-[#f0ece4]">JSP</h3>
+                    <p class="text-xs text-gray-600 dark:text-gray-400 mt-2">웹 페이지</p>
+                </div>
+                <div class="p-6 border border-gray-300 dark:border-gray-700 rounded-sm text-center opacity-0 scroll-animate hover:border-terra dark:hover:border-terra transition" style="animation-delay: 0.3s">
+                    <p class="text-3xl mb-3">💚</p>
+                    <h3 class="font-semibold text-[#1a1a1a] dark:text-[#f0ece4]">Vue.js</h3>
+                    <p class="text-xs text-gray-600 dark:text-gray-400 mt-2">프론트엔드</p>
+                </div>
+                <div class="p-6 border border-gray-300 dark:border-gray-700 rounded-sm text-center opacity-0 scroll-animate hover:border-terra dark:hover:border-terra transition" style="animation-delay: 0.4s">
+                    <p class="text-3xl mb-3">🍃</p>
+                    <h3 class="font-semibold text-[#1a1a1a] dark:text-[#f0ece4]">Spring</h3>
+                    <p class="text-xs text-gray-600 dark:text-gray-400 mt-2">프레임워크</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 bg-white dark:bg-gray-900">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-5xl md:text-6xl font-serif font-bold mb-12 text-[#1a1a1a] dark:text-[#f0ece4] opacity-0 scroll-animate">포트폴리오</h2>
+
+            <!-- Filter Buttons -->
+            <div class="flex flex-wrap justify-start gap-3 mb-12 opacity-0 scroll-animate">
+                <button class="filter-btn active px-4 py-2 border border-[#1a1a1a] dark:border-[#f0ece4] rounded-sm font-medium text-sm transition" data-filter="all">
+                    전체
+                </button>
+                <button class="filter-btn px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-sm font-medium text-sm transition hover:border-[#1a1a1a] dark:hover:border-[#f0ece4]" data-filter="vue">
+                    Vue.js
+                </button>
+                <button class="filter-btn px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-sm font-medium text-sm transition hover:border-[#1a1a1a] dark:hover:border-[#f0ece4]" data-filter="spring">
+                    Spring
+                </button>
+                <button class="filter-btn px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-sm font-medium text-sm transition hover:border-[#1a1a1a] dark:hover:border-[#f0ece4]" data-filter="java">
+                    JAVA
+                </button>
+                <button class="filter-btn px-4 py-2 border border-gray-300 dark:border-gray-700 rounded-sm font-medium text-sm transition hover:border-[#1a1a1a] dark:hover:border-[#f0ece4]" data-filter="jsp">
+                    JSP
+                </button>
+            </div>
+
+            <!-- Project Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card opacity-0 scroll-animate" data-tags="vue,spring">
+                    <div class="border border-gray-300 dark:border-gray-700 rounded-sm overflow-hidden">
+                        <div class="h-48 bg-terra flex items-center justify-center">
+                            <p class="text-white text-4xl font-serif font-bold">웹</p>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-serif font-bold mb-3 text-[#1a1a1a] dark:text-[#f0ece4]">전자상거래 플랫폼</h3>
+                            <p class="text-gray-700 dark:text-gray-300 mb-4 text-sm">Vue.js 기반 프론트엔드와 Spring Boot 백엔드로 구성된 풀스택 전자상거래 프로젝트</p>
+                            <div class="flex gap-2 mb-4">
+                                <span class="px-3 py-1 bg-cream-50 dark:bg-gray-800 text-terra rounded-sm text-xs font-medium">Vue.js</span>
+                                <span class="px-3 py-1 bg-cream-50 dark:bg-gray-800 text-terra rounded-sm text-xs font-medium">Spring</span>
+                            </div>
+                            <a href="https://github.com" target="_blank" class="inline-flex items-center text-terra hover:underline font-medium text-sm">
+                                GitHub에서 보기
+                                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card opacity-0 scroll-animate" data-tags="java,jsp" style="animation-delay: 0.1s">
+                    <div class="border border-gray-300 dark:border-gray-700 rounded-sm overflow-hidden">
+                        <div class="h-48 bg-terra2 flex items-center justify-center">
+                            <p class="text-white text-4xl font-serif font-bold">관리</p>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-serif font-bold mb-3 text-[#1a1a1a] dark:text-[#f0ece4]">콘텐츠 관리 시스템</h3>
+                            <p class="text-gray-700 dark:text-gray-300 mb-4 text-sm">JSP와 JAVA를 이용한 엔터프라이즈급 콘텐츠 관리 시스템</p>
+                            <div class="flex gap-2 mb-4">
+                                <span class="px-3 py-1 bg-cream-50 dark:bg-gray-800 text-terra rounded-sm text-xs font-medium">JSP</span>
+                                <span class="px-3 py-1 bg-cream-50 dark:bg-gray-800 text-terra rounded-sm text-xs font-medium">JAVA</span>
+                            </div>
+                            <a href="https://github.com" target="_blank" class="inline-flex items-center text-terra hover:underline font-medium text-sm">
+                                GitHub에서 보기
+                                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card opacity-0 scroll-animate" data-tags="vue,java" style="animation-delay: 0.2s">
+                    <div class="border border-gray-300 dark:border-gray-700 rounded-sm overflow-hidden">
+                        <div class="h-48 bg-beige flex items-center justify-center">
+                            <p class="text-[#1a1a1a] text-4xl font-serif font-bold">분석</p>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-serif font-bold mb-3 text-[#1a1a1a] dark:text-[#f0ece4]">데이터 분석 대시보드</h3>
+                            <p class="text-gray-700 dark:text-gray-300 mb-4 text-sm">Vue.js와 JAVA API를 이용한 실시간 데이터 분석 대시보드</p>
+                            <div class="flex gap-2 mb-4">
+                                <span class="px-3 py-1 bg-cream-50 dark:bg-gray-800 text-terra rounded-sm text-xs font-medium">Vue.js</span>
+                                <span class="px-3 py-1 bg-cream-50 dark:bg-gray-800 text-terra rounded-sm text-xs font-medium">JAVA</span>
+                            </div>
+                            <a href="https://github.com" target="_blank" class="inline-flex items-center text-terra hover:underline font-medium text-sm">
+                                GitHub에서 보기
+                                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card opacity-0 scroll-animate" data-tags="spring,jsp" style="animation-delay: 0.3s">
+                    <div class="border border-gray-300 dark:border-gray-700 rounded-sm overflow-hidden">
+                        <div class="h-48 bg-terra flex items-center justify-center">
+                            <p class="text-white text-4xl font-serif font-bold">API</p>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-serif font-bold mb-3 text-[#1a1a1a] dark:text-[#f0ece4]">모바일 백엔드 API</h3>
+                            <p class="text-gray-700 dark:text-gray-300 mb-4 text-sm">Spring Framework 기반의 고성능 모바일 백엔드 API 서비스</p>
+                            <div class="flex gap-2 mb-4">
+                                <span class="px-3 py-1 bg-cream-50 dark:bg-gray-800 text-terra rounded-sm text-xs font-medium">Spring</span>
+                                <span class="px-3 py-1 bg-cream-50 dark:bg-gray-800 text-terra rounded-sm text-xs font-medium">JSP</span>
+                            </div>
+                            <a href="https://github.com" target="_blank" class="inline-flex items-center text-terra hover:underline font-medium text-sm">
+                                GitHub에서 보기
+                                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-cream-50 dark:bg-cream-900">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <h2 class="text-5xl md:text-6xl font-serif font-bold mb-6 text-[#1a1a1a] dark:text-[#f0ece4] opacity-0 scroll-animate">함께 일하기</h2>
+            <p class="text-lg text-gray-700 dark:text-gray-300 mb-12 opacity-0 scroll-animate">
+                프로젝트 제안이나 협업 기회가 있으신가요?
+            </p>
+            <div class="flex flex-col items-center gap-6">
+                <a href="mailto:dntgmd@gmail.com" class="inline-flex items-center gap-3 px-8 py-4 bg-[#1a1a1a] dark:bg-white text-white dark:text-[#1a1a1a] rounded-sm font-medium hover:bg-gray-800 dark:hover:bg-gray-100 transition opacity-0 scroll-animate">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                    dntgmd@gmail.com
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#1a1a1a] dark:bg-black text-gray-400 py-8">
+        <div class="max-w-6xl mx-auto px-6 text-center text-sm">
+            <p>&copy; 2024 HSS. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
